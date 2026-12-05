@@ -34,8 +34,8 @@ button{font:inherit;color:inherit}
 .bar{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
 .bar b{display:block;font-size:22px;font-family:"Gowun Batang",serif}
 .bar span{font-size:13.5px}
-.tabs{display:flex;gap:6px}
-.tab{background:rgba(255,255,255,.18);border:0;border-radius:14px 14px 0 0;padding:12px 20px;font-weight:700;cursor:pointer;min-height:48px;color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto}
+.tab{flex:none;background:rgba(255,255,255,.18);border:0;border-radius:14px 14px 0 0;padding:12px 16px;font-weight:700;cursor:pointer;min-height:48px;color:#fff}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
@@ -43,11 +43,12 @@ button{font:inherit;color:inherit}
  <div class="wrap">
   <div class="k">한우리 안산단원지부 · 모의고사 국어 자료실</div>
   <h1>고1 전국연합학력평가<br>문학 개관 · 비문학 자료</h1>
-  <p>2023~2026학년도 고1 학력평가 16회분에 나온 문학 작품과 비문학(독서) 지문을 정리했어요. 문제지는 선생님께 받아서 풀어요.</p>
+  <p>2023~2026학년도 고1 학력평가 16회분에 나온 문학 작품과 비문학(독서) 지문, 그리고 지부에서 정리한 문학자료 189편을 볼 수 있어요. 문제지는 선생님께 받아서 풀어요.</p>
   <div class="bars" id="bars"></div>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-lit" aria-controls="v-lit">문학 개관</button>
    <button class="tab" role="tab" id="t-read" aria-controls="v-read">비문학 자료</button>
+   <button class="tab" role="tab" id="t-jar" aria-controls="v-jar">문학자료 개관</button>
   </div>
  </div>
 </header>
@@ -92,6 +93,15 @@ select{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding
   <p class="count" id="lcount"></p>
   <div class="grid" id="lgrid"></div>
  </section>
+ <section id="v-jar" role="tabpanel" aria-labelledby="t-jar" hidden>
+  <div id="jlist">
+   <div class="tools"><input class="search" id="q3" type="search" placeholder="제목이나 작가로 찾기 (예: 운수 좋은 날, 현진건)" aria-label="문학자료 검색"></div>
+   <div class="chips" id="cchips"></div>
+   <p class="count" id="jcount"></p>
+   <ul class="jl" id="jl"></ul>
+  </div>
+  <div id="jview" hidden><button class="back" id="jback">← 목록으로</button><div class="detail jd" id="jbody"></div></div>
+ </section>
  <section id="v-read" role="tabpanel" aria-labelledby="t-read" hidden>
   <div class="tools">
    <input class="search" id="q2" type="search" placeholder="지문 주제나 개념으로 찾기 (예: 법, 광합성, 칸트)" aria-label="비문학 검색">
@@ -113,6 +123,17 @@ select{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding
 .bg{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
 .bg b{color:var(--ord)}
 .lab{font-size:13.5px;font-weight:700;color:var(--mut);margin:10px 0 2px}
+.jl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.jl{grid-template-columns:minmax(0,1fr)}}
+.jl a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:48px}
+.jl a:hover,.jl a:focus-visible{border-color:var(--or);outline:none}
+.jl b{font-size:16.5px}.jl span{color:var(--mut);font-size:14px}
+.xb{background:var(--or);color:#fff!important;border-radius:6px;padding:0 7px;font-size:12.5px!important;font-weight:700}
+.back{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px;margin-bottom:10px}
+.jd{border-top:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.jd .cat{display:block;color:var(--ord);font-size:13.5px;font-weight:700}
+.jd .exs{display:block}.jd .ex{display:inline-block;background:var(--or);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin:4px 6px 4px 0}
+.jd h2{font-size:24px}.jd .note{color:var(--mut);font-size:14px}.jd p.li{padding-left:12px}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}
 </style>
 <footer><div class="wrap">개관과 비문학 자료는 시험 지문과 해설을 바탕으로 한우리 안산단원지부에서 다시 정리했어요. 시험 문제의 출처는 시·도 교육청 전국연합학력평가예요.<br>한우리 안산단원지부 031 413 1919</div></footer>
@@ -135,7 +156,7 @@ const GENRES=['현대시','현대소설','고전시가','고전소설','극·수
 const FIELDS=['사회','과학','기술','예술','윤리','철학','융합'];
 // header bars
 document.getElementById('bars').innerHTML=
- `<div class="bar"><b>${LIT.length}편</b><span>문학 작품</span></div><div class="bar"><b>${RD.length}개</b><span>비문학 지문</span></div><div class="bar"><b>16회</b><span>2023~2026 고1 학평</span></div>`;
+ `<div class="bar"><b>${LIT.length}편</b><span>문학 작품</span></div><div class="bar"><b>${RD.length}개</b><span>비문학 지문</span></div><div class="bar"><b>189편</b><span>지부 문학자료</span></div>`;
 // exam select
 const exs=[...new Set(LIT.map(w=>w.ym))].sort();
 document.getElementById('ex').innerHTML+=exs.map(e=>`<option value="${e}">${exLabel(e)} 고1 학평</option>`).join('');
@@ -170,10 +191,32 @@ function renderRead(){
   <div class="lab">핵심 개념</div><dl>${r.k.map(([a,b])=>`<dt>${E(a)}</dt><dd>${E(b)}</dd>`).join('')}</dl>
   <div class="lab">배경지식</div><div class="bg">${E(r.b)}</div>${where(r)}</article>`).join(''):'<p class="empty">찾는 지문이 없어요.</p>';
 }
+
+let JIDX=null,jc='전체';
+const CATS=['고전 소설','현대 단편 소설','현대 장편 소설','희곡','해외 문학','시'];
+async function loadIdx(){if(!JIDX){try{JIDX=await (await fetch('jaryo/index.json')).json()}catch(e){JIDX=[]}}return JIDX}
+async function renderJar(){
+ const I=await loadIdx(); const q=document.getElementById('q3').value.trim().replace(/\s/g,'');
+ const c={all:I.length};I.forEach(r=>c[r.c]=(c[r.c]||0)+1);
+ chips(document.getElementById('cchips'),CATS,jc,c,v=>{jc=v;renderJar()});
+ const L=I.filter(r=>(jc==='전체'||r.c===jc)&&(!q||(r.t+r.a).replace(/\s/g,'').includes(q)));
+ document.getElementById('jcount').textContent=I.length?`${L.length}편`:'목록을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
+ document.getElementById('jl').innerHTML=L.map(r=>`<li><a href="#jaryo-${E(r.id)}"><b>${E(r.t)}</b><span>${E(r.a)}</span><span>${E(r.c)}</span>${r.ex.length?'<span class="xb">기출</span>':''}</a></li>`).join('')||'<p class="empty">찾는 작품이 없어요.</p>';
+}
+async function openJar(id){
+ const body=document.getElementById('jbody'); body.innerHTML='불러오는 중…';
+ document.getElementById('jlist').hidden=true; document.getElementById('jview').hidden=false; scrollTo(0,0);
+ try{const r=await fetch(`jaryo/w/${encodeURIComponent(id)}.html`); if(!r.ok) throw 0; body.innerHTML=await r.text()}catch(e){body.textContent='자료를 불러오지 못했어요.'}
+}
+document.getElementById('q3').addEventListener('input',renderJar);
+document.getElementById('jback').onclick=()=>{location.hash='jaryo'};
+document.getElementById('t-jar').onclick=()=>{location.hash='jaryo'};
 document.getElementById('q').addEventListener('input',renderLit);document.getElementById('ex').addEventListener('change',renderLit);
 document.getElementById('q2').addEventListener('input',renderRead);
-function show(v){const lit=v!=='bimunhak';document.getElementById('v-lit').hidden=!lit;document.getElementById('v-read').hidden=lit;
- document.getElementById('t-lit').setAttribute('aria-selected',lit);document.getElementById('t-read').setAttribute('aria-selected',!lit)}
+function show(v){const jar=v.startsWith('jaryo'),read=v==='bimunhak',lit=!jar&&!read;
+ document.getElementById('v-lit').hidden=!lit;document.getElementById('v-read').hidden=!read;document.getElementById('v-jar').hidden=!jar;
+ document.getElementById('t-lit').setAttribute('aria-selected',lit);document.getElementById('t-read').setAttribute('aria-selected',read);document.getElementById('t-jar').setAttribute('aria-selected',jar);
+ if(jar){const id=v.slice(6);if(id)openJar(id);else{document.getElementById('jlist').hidden=false;document.getElementById('jview').hidden=true;renderJar()}}}
 document.getElementById('t-lit').onclick=()=>{location.hash='munhak'};document.getElementById('t-read').onclick=()=>{location.hash='bimunhak'};
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 renderLit();renderRead();show(location.hash.slice(1));
