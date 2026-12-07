@@ -109,21 +109,23 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
 .exl li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:12px;padding:10px 14px}
 .exl b{color:var(--ord)}
 .note2{color:var(--mut);font-size:14.5px}
+a.more.pdf{background:#fff;color:var(--ord);border:2px solid var(--or)}
+.exl a{color:var(--ord);font-weight:700}
 #jd .exs,#jd .cat,#jd .by,#jd section>h2{display:none}
 #jd{margin-top:6px}
 </style>
 <header class="top">
  <div class="wrap">
   <div class="k">한우리 안산단원지부 · 모의고사 국어 자료실</div>
-  <h1>모의고사 문학 · 비문학 자료실</h1>
-  <p>학년을 고르면 그 학년 모의고사에 나온 문학 작품 개관과 비문학 지문 정리를 볼 수 있어요. 지부에서 정리한 문학자료 189편도 작품마다 함께 붙어 있어요. 문제지는 선생님께 받아서 풀어요.</p>
+  <h1>모의고사 문학 자료실</h1>
+  <p>학년을 고르면 그 학년 모의고사에 나온 문학 작품 개관을 볼 수 있어요. 지부에서 정리한 문학자료 189편도 작품마다 함께 붙어 있고, 작품마다 PDF로 받을 수 있어요.</p>
   <div class="grades" id="grades" role="group" aria-label="학년 고르기">
    <button class="gbtn" data-g="고1">고1</button><button class="gbtn" data-g="고2">고2</button><button class="gbtn" data-g="고3">고3 · 수능</button>
   </div>
   <div class="bars" id="bars"></div>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" id="t-lit" aria-controls="v-lit">문학</button>
-   <button class="tab" role="tab" id="t-read" aria-controls="v-read">비문학</button>
+   <button class="tab" role="tab" id="t-read" aria-controls="v-read">시험지 받기</button>
   </div>
  </div>
 </header>
@@ -138,9 +140,7 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
   <div class="grid" id="lgrid"></div>
  </section>
  <section id="v-read" role="tabpanel" aria-labelledby="t-read" hidden>
-  <div class="tools"><input class="search" id="q2" type="search" placeholder="지문 주제나 개념으로 찾기 (예: 법, 광합성, 칸트)" aria-label="비문학 검색"></div>
-  <div class="chips" id="fchips"></div>
-  <div id="fintro"></div>
+  <div class="fi"><b>시험지와 해설지는 EBSi에서 받아요.</b> 학력평가 문제지는 EBSi에서만 내려받도록 되어 있어서 이 페이지에는 올리지 않았어요. EBSi에 로그인한 뒤 <b>학년 → 기출문제 → 연도 → 월 → 국어</b>를 고르면 문제지와 정답·해설을 무료로 받을 수 있어요.<br><a class="more" style="margin-top:10px" href="https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperList.ebs" target="_blank" rel="noopener">EBSi 기출문제 페이지 열기</a></div>
   <p class="count" id="rcount"></p>
   <div class="grid" id="rgrid"></div>
  </section>
@@ -149,7 +149,7 @@ a.more{display:inline-flex;align-items:center;text-decoration:none}
   <div class="dv" id="wbody"></div>
  </section>
 </main>
-<footer><div class="wrap">개관과 비문학 자료는 시험 지문과 해설을 바탕으로 한우리 안산단원지부에서 다시 정리했어요. 시험 문제의 출처는 시·도 교육청 전국연합학력평가와 한국교육과정평가원 모의평가·수능이에요.<br>한우리 안산단원지부 031 413 1919</div></footer>
+<footer><div class="wrap">작품 개관은 시험 지문과 해설을 바탕으로 한우리 안산단원지부에서 다시 정리했어요. 시험 문제의 출처는 시·도 교육청 전국연합학력평가와 한국교육과정평가원 모의평가·수능이에요.<br>한우리 안산단원지부 031 413 1919</div></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -157,33 +157,23 @@ const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const GL={'고1':'고1','고2':'고2','고3':'고3 · 수능'};
 const GENRES=['현대시','현대소설','고전시가','고전소설','극·수필','지부 정리 자료'];
 const gOf=g=>/수필|극/.test(g)?'극·수필':g;
-const FIELDS=['독서 이론','사회','과학','기술','예술','윤리','철학','역사','융합'];
-const FIELD_INTRO={'독서 이론':'고3 1~3번에 나오는 읽기 방법 지문이에요. 독서의 과정·전략을 설명하고 <b>학생의 독서 활동 사례에 적용</b>하는 문제가 짝으로 나와요.',
- '사회':'법·경제·정치·언론 지문이에요. 모든 학년에서 가장 많이 나오는 분야로, 특히 <b>법</b> 지문은 개념을 짝지어 비교하고 사례에 적용하는 연습이 중요해요.',
- '과학':'생명·화학·물리·지구 과학 지문이에요. 과정이나 원리를 <b>그림·순서도로 그려 가며</b> 읽고, 그래프와 본문을 맞춰 보는 습관이 필요해요.',
- '기술':'기계·전자·정보 기술의 작동 원리 지문이에요. <b>문제 상황 → 원리 → 장단점</b>의 흐름이 비슷하니 구성 요소와 순서를 표시하며 읽어요.',
- '예술':'미술·음악·영화·미학 지문이에요. 사조나 이론의 특징을 <b>앞 시대·다른 이론과 비교</b>해서 정리하면 좋아요.',
- '윤리':'윤리학 지문이에요. 사상가마다 <b>무엇을 옳고 그름의 기준으로 보는지</b>를 한 줄로 정리해요.',
- '철학':'동서양 철학 지문이에요. (가)·(나) 두 사상가를 <b>공통점과 차이점</b>으로 비교하는 문제가 많아요.',
- '역사':'역사학의 관점이나 조선 시대 제도·사상을 다룬 지문이에요. <b>시대 순서와 원인·결과</b>를 표로 정리하며 읽어요.',
- '융합':'서로 다른 분야를 묶은 지문이에요. 두 글의 <b>관점 차이</b>를 먼저 잡아요.'};
-let W=[],R=[],G='고1',gs='전체',fs='전체',ready=false;
+let W=[],G='고1',gs='전체',ready=false;
 try{G=localStorage.getItem('hanuri-grade')||'고1'}catch(e){}
 const chips=(el,list,cur,cnt,on)=>{el.innerHTML=['전체',...list].map(x=>`<button class="chip" aria-pressed="${x===cur}" data-v="${E(x)}">${E(x)} <span>${x==='전체'?cnt.all:cnt[x]||0}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b)on(b.dataset.v)}};
 const exIn=(w,g)=>w.ex.filter(e=>e.gr===g);
 const xb=(w,g)=>w.ex.map(e=>`<span class="x${e.gr===g?'':' o'}">${E(e.lab)} · ${E(e.q)}번</span>`).join('')+(w.j?'<span class="x j">지부 정리 자료</span>':'');
 function setGrade(g){G=g;try{localStorage.setItem('hanuri-grade',g)}catch(e){}
  document.querySelectorAll('.gbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
- const lw=W.filter(w=>exIn(w,g).length), rc=R.filter(r=>r.gr===g), ne=new Set(lw.flatMap(w=>exIn(w,g).map(e=>e.ym))).size;
- $('bars').innerHTML=`<div class="bar"><b>${ne}회</b><span>${E(GL[g])} 시험</span></div><div class="bar"><b>${lw.length}편</b><span>문학 작품</span></div><div class="bar"><b>${rc.length}개</b><span>비문학 지문</span></div><div class="bar"><b>${W.filter(w=>w.j).length}편</b><span>지부 문학자료</span></div>`;
+ const lw=W.filter(w=>exIn(w,g).length), ne=new Set(lw.flatMap(w=>exIn(w,g).map(e=>e.ym))).size;
+ $('bars').innerHTML=`<div class="bar"><b>${ne}회</b><span>${E(GL[g])} 시험</span></div><div class="bar"><b>${lw.length}편</b><span>문학 작품</span></div><div class="bar"><b>${W.filter(w=>w.j).length}편</b><span>지부 문학자료</span></div>`;
  const yms=[...new Map(lw.flatMap(w=>exIn(w,g)).map(e=>[e.ym,e.lab])).entries()].sort((a,b)=>a[0].replace('P','').localeCompare(b[0].replace('P','')));
  $('ex').innerHTML='<option value="">모든 시험</option>'+yms.map(([y,l])=>`<option value="${E(y)}">${E(l)}</option>`).join('');
- gs='전체';fs='전체';renderLit();renderRead()}
+ gs='전체';renderLit();renderRead()}
 function card(w){const ex=exIn(w,G), e0=ex[0];
  return `<article class="card"><h3>「${E(w.t)}」</h3><div class="meta"><span class="pill">${E(w.g)}</span><span>${E(w.a)}</span></div>
  <div class="xs">${xb(w,G)}</div>${w.ov?`<p class="theme"><b>주제</b>${E(w.theme)}</p><p>${E(w.ov)}</p>`:''}
  ${ex.length?`<div class="where">문제: ${ex.map(e=>`<b>${E(e.f)}</b> ${e.s}번째 세트`).join(' · ')}</div>`:''}
- <div class="acts"><a class="more" href="#w/${E(w.id)}">${w.j?'지부 정리 자료까지 자세히 보기':'자세히 보기'}</a></div></article>`}
+ <div class="acts"><a class="more" href="#w/${E(w.id)}">${w.j?'지부 정리 자료까지 자세히 보기':'자세히 보기'}</a><a class="more pdf" href="pdf/${E(w.id)}.pdf" download="${E(w.t)} (${E(w.a)}).pdf">PDF 받기</a></div></article>`}
 function renderLit(){if(!ready)return;
  const q=$('q').value.trim().replace(/\s/g,''), ex=$('ex').value;
  const base=W.filter(w=>exIn(w,G).length);
@@ -197,21 +187,13 @@ function renderLit(){if(!ready)return;
  $('lcount').textContent=q?`모든 학년·정리 자료에서 찾은 작품 ${L.length}편`:`${L.length}편`;
  $('lgrid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">찾는 작품이 없어요.</p>'}
 function renderRead(){if(!ready)return;
- const q=$('q2').value.trim().replace(/\s/g,'');const base=R.filter(r=>r.gr===G);
- const c={all:base.length};base.forEach(r=>c[r.fd]=(c[r.fd]||0)+1);
- chips($('fchips'),FIELDS.filter(f=>c[f]),fs,c,v=>{fs=v;renderRead()});
- $('fintro').innerHTML=fs==='전체'?'':`<div class="fi"><b>${E(fs)}</b> · ${FIELD_INTRO[fs]||''}</div>`;
- const hay=r=>(r.t+r.n+r.s.join('')+r.k.map(x=>x.join('')).join('')+r.b).replace(/\s/g,'');
- const L=base.filter(r=>(fs==='전체'||r.fd===fs)&&(!q||hay(r).includes(q)));
- $('rcount').textContent=base.length?`${L.length}개 지문`:'';
- $('rgrid').innerHTML=!base.length?'<p class="empty">이 학년 비문학 자료는 준비하고 있어요.</p>':L.length?L.map(r=>`<article class="card rc"><h3>${E(r.t)}</h3>
-  <div class="meta"><span class="pill">${E(r.fd)}${r.n?' · '+E(r.n):''}</span><span>${E(r.lab)} · ${E(r.q)}번</span></div>
-  <div class="lab">3줄 요약</div><ol>${r.s.map(x=>`<li>${E(x)}</li>`).join('')}</ol>
-  <div class="lab">핵심 개념</div><dl>${r.k.map(([a,b])=>`<dt>${E(a)}</dt><dd>${E(b)}</dd>`).join('')}</dl>
-  <div class="lab">배경지식</div><div class="bg">${E(r.b)}</div><div class="where">문제: <b>${E(r.f)}</b> ${r.st}번째 세트</div></article>`).join(''):'<p class="empty">찾는 지문이 없어요.</p>'}
+ const m=new Map();W.forEach(w=>exIn(w,G).forEach(e=>{if(!m.has(e.ym))m.set(e.ym,{lab:e.lab,ws:[]});m.get(e.ym).ws.push([e.q,w])}));
+ const L=[...m.entries()].sort((a,b)=>a[0].replace('P','').localeCompare(b[0].replace('P','')));
+ $('rcount').textContent=`${GL[G]} 시험 ${L.length}회 · 시험마다 나온 문학 작품`;
+ $('rgrid').innerHTML=L.map(([ym,x])=>`<article class="card"><h3>${E(x.lab)}</h3><ul class="exl">${x.ws.sort((a,b)=>parseInt(a[0])-parseInt(b[0])).map(([q,w])=>`<li><b>${E(q)}번</b> <a href="#w/${E(w.id)}">「${E(w.t)}」</a> <span class="note2">${E(w.a)}</span></li>`).join('')}</ul></article>`).join('')}
 async function openWork(id){const w=W.find(x=>x.id===id);const b=$('wbody');
  if(!w){b.innerHTML='<p class="empty">작품을 찾지 못했어요.</p>';return}
- b.innerHTML=`<h2>「${E(w.t)}」</h2><div class="meta"><span class="pill">${E(w.g)}</span><span>${E(w.a)}</span></div>
+ b.innerHTML=`<a class="more pdf" style="float:right" href="pdf/${E(w.id)}.pdf" download="${E(w.t)} (${E(w.a)}).pdf">PDF 받기</a><h2>「${E(w.t)}」</h2><div class="meta"><span class="pill">${E(w.g)}</span><span>${E(w.a)}</span></div>
  ${w.ov?`<p class="theme"><b>주제</b>${E(w.theme)}</p><p>${E(w.ov)}</p>`:''}
  ${w.ex.length?`<div class="lab">모의고사에 나온 곳</div><ul class="exl">${w.ex.map(e=>`<li><b>${E(e.lab)}</b> · ${E(e.q)}번<br><span class="note2">문제지: ${E(e.gr)} ${E(e.f)} ${e.s}번째 세트</span></li>`).join('')}</ul>`:'<p class="note2">2023학년도 이후 모의고사에는 아직 나오지 않은 작품이에요.</p>'}
  <div id="jd"></div>`;
@@ -219,21 +201,21 @@ async function openWork(id){const w=W.find(x=>x.id===id);const b=$('wbody');
   try{const r=await fetch(`jaryo/w/${encodeURIComponent(w.j)}.html`);if(!r.ok)throw 0;d.innerHTML=await r.text()}catch(e){d.textContent='정리 자료를 불러오지 못했어요.'}}}
 let last='lit';
 function show(h){
- const old={munhak:'lit',bimunhak:'read',jaryo:'lit'}; if(h.startsWith('jaryo-'))h='w/'+h.slice(6);
- const m=h.match(/^(고[123])\/(문학|비문학)$/); if(m&&m[1]!==G)setGrade(m[1]);
+ const old={munhak:'lit',bimunhak:'read',jaryo:'lit',시험지:'read'}; if(h.startsWith('jaryo-'))h='w/'+h.slice(6);
+ const m=h.match(/^(고[123])\/(문학|시험지|비문학)$/); if(m&&m[1]!==G)setGrade(m[1]);
  const v=h.startsWith('w/')?'work':(m?(m[2]==='문학'?'lit':'read'):(old[h]||last));
  if(v!=='work')last=v;
  if(h==='jaryo'){gs='지부 정리 자료';renderLit()}
  $('v-lit').hidden=v!=='lit';$('v-read').hidden=v!=='read';$('v-work').hidden=v!=='work';
  $('t-lit').setAttribute('aria-selected',v==='lit');$('t-read').setAttribute('aria-selected',v==='read');
  if(v==='work'){openWork(decodeURIComponent(h.slice(2)));scrollTo(0,0)}}
-$('grades').onclick=e=>{const b=e.target.closest('.gbtn');if(b){setGrade(b.dataset.g);location.hash=`${b.dataset.g}/${last==='read'?'비문학':'문학'}`}};
-$('t-lit').onclick=()=>{location.hash=`${G}/문학`};$('t-read').onclick=()=>{location.hash=`${G}/비문학`};
+$('grades').onclick=e=>{const b=e.target.closest('.gbtn');if(b){setGrade(b.dataset.g);location.hash=`${b.dataset.g}/${last==='read'?'시험지':'문학'}`}};
+$('t-lit').onclick=()=>{location.hash=`${G}/문학`};$('t-read').onclick=()=>{location.hash=`${G}/시험지`};
 $('wback').onclick=()=>{history.length>1?history.back():location.hash=`${G}/문학`};
-$('q').addEventListener('input',renderLit);$('ex').addEventListener('change',renderLit);$('q2').addEventListener('input',renderRead);
+$('q').addEventListener('input',renderLit);$('ex').addEventListener('change',renderLit);
 addEventListener('hashchange',()=>show(decodeURIComponent(location.hash.slice(1))));
 $('lgrid').innerHTML='<p class="empty">자료를 불러오는 중…</p>';
-Promise.all([fetch('data/works.json').then(r=>r.json()),fetch('data/cards.json').then(r=>r.json())]).then(([w,r])=>{W=w;R=r;ready=true;setGrade(GL[G]?G:'고1');show(decodeURIComponent(location.hash.slice(1)))})
+fetch('data/works.json').then(r=>r.json()).then(w=>{W=w;ready=true;setGrade(GL[G]?G:'고1');show(decodeURIComponent(location.hash.slice(1)))})
  .catch(()=>{$('lgrid').innerHTML='<p class="empty">자료를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
 }
 </script>
