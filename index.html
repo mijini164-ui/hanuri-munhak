@@ -198,7 +198,7 @@ async function openWork(id){const w=W.find(x=>x.id===id);const b=$('wbody');
  ${w.ex.length?`<div class="lab">모의고사에 나온 곳</div><ul class="exl">${w.ex.map(e=>`<li><b>${E(e.lab)}</b> · ${E(e.q)}번<br><span class="note2">문제지: ${E(e.gr)} ${E(e.f)} ${e.s}번째 세트</span></li>`).join('')}</ul>`:'<p class="note2">2023학년도 이후 모의고사에는 아직 나오지 않은 작품이에요.</p>'}
  <div id="jd"></div>`;
  if(w.j){const d=$('jd');d.className='detail jd';d.textContent='지부 정리 자료를 불러오는 중…';
-  try{const r=await fetch(`jaryo/w/${encodeURIComponent(w.j)}.html`);if(!r.ok)throw 0;d.innerHTML=await r.text()}catch(e){d.textContent='정리 자료를 불러오지 못했어요.'}}}
+  try{const r=await fetch(`jaryo/w/${encodeURIComponent(w.j)}.html`,{cache:'no-cache'});if(!r.ok)throw 0;d.innerHTML=await r.text()}catch(e){d.textContent='정리 자료를 불러오지 못했어요.'}}}
 let last='lit';
 function show(h){
  const old={munhak:'lit',bimunhak:'read',jaryo:'lit',시험지:'read'}; if(h.startsWith('jaryo-'))h='w/'+h.slice(6);
@@ -215,7 +215,7 @@ $('wback').onclick=()=>{history.length>1?history.back():location.hash=`${G}/문�
 $('q').addEventListener('input',renderLit);$('ex').addEventListener('change',renderLit);
 addEventListener('hashchange',()=>show(decodeURIComponent(location.hash.slice(1))));
 $('lgrid').innerHTML='<p class="empty">자료를 불러오는 중…</p>';
-fetch('data/works.json').then(r=>r.json()).then(w=>{W=w;ready=true;setGrade(GL[G]?G:'고1');show(decodeURIComponent(location.hash.slice(1)))})
+fetch('data/works.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>{W=w;ready=true;setGrade(GL[G]?G:'고1');show(decodeURIComponent(location.hash.slice(1)))})
  .catch(()=>{$('lgrid').innerHTML='<p class="empty">자료를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
 }
 </script>
