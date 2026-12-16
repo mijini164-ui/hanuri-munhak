@@ -40,7 +40,7 @@ form{max-width:460px;margin:8vh auto 0}input[type=text],input[type=password]{fon
 <header><b>칠판 선생님</b><span id="who"></span><button id="home" hidden>처음 화면</button><a href="../" style="color:inherit;padding:8px 4px">문학 자료실</a></header><main id="m"></main>
 <script>{
 const X0=84,Y0=112,PW=674,PH=990,C='①②③④⑤',$=s=>document.querySelector(s),M=$('#m'),SK='chilpan-pw';
-const META={"salt": "wJuDtjBLgJvYlqbQ/L8WpA==", "n": 2000000, "check": "iqhSi6QJ+GYS/Y8iGOG81VBUYVNovUSR8GwbfGMQ", "exams": [{"id": "2023-03", "t": "2023년 3월", "three": [7, 9, 13, 18, 22, 27, 30, 37, 41, 45], "d": "문학 4 · 비문학 3 지문"}, {"id": "2023-06", "t": "2023년 6월", "three": [6, 9, 11, 19, 25, 28, 32, 34, 42, 45], "d": "문학 4 · 비문학 3 지문"}, {"id": "2023-09", "t": "2023년 9월", "three": [5, 9, 13, 19, 24, 29, 32, 36, 42, 45], "d": "문학 4 · 비문학 3 지문"}]};
+const META={"salt": "ZxEZo7NFCA7NcFOs2UBprQ==", "n": 2000000, "check": "yZxnIc4X4jeGM3oczWOXF9qD/ELEfYoDf90xeVEV", "exams": [{"id": "2023-03", "t": "2023년 3월", "three": [7, 9, 13, 18, 22, 27, 30, 37, 41, 45], "d": "문학 4 · 비문학 3 지문"}, {"id": "2023-06", "t": "2023년 6월", "three": [6, 9, 11, 19, 25, 28, 32, 34, 42, 45], "d": "문학 4 · 비문학 3 지문"}, {"id": "2023-09", "t": "2023년 9월", "three": [5, 9, 13, 19, 24, 29, 32, 36, 42, 45], "d": "문학 4 · 비문학 3 지문"}, {"id": "2023-11", "t": "2023년 11월", "three": [6, 9, 12, 19, 23, 28, 34, 38, 41, 45], "d": "문학 4 · 비문학 3 지문"}]};
 const ls=n=>LES.find(l=>l.n.includes(n)),NAMES={a:'첫째',b:'둘째',t:'선생님'};
 let key=null,who=null,ex=null,G=null,LES=[],PAGES=[],st,view='lock',L=null,step=0,hl=[],sl=false,open={},arm=0,msg='';
 const blank=()=>({a:{},m:{},pg:1,c:-1,sec:0,done:0,w:{},o:{},h:{}});
