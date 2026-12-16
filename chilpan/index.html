@@ -1,26 +1,132 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>칠판 선생님 · 한우리 안산단원지부</title>
+<meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap">
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#f4e6cf;color:#33261a;font:17px/1.6 "Gowun Dodum","Noto Sans KR",sans-serif;word-break:keep-all}
-main{width:min(460px,100%)}form{background:#1f4d3d;color:#f6f4ea;border:12px solid #b9793f;border-bottom-width:20px;border-radius:10px;padding:22px 24px}h1{font:700 38px/1.15 Gaegu,cursive;color:#ffe27a;margin:0 0 8px}p{margin:0 0 14px}label{display:block;font-weight:700;margin-bottom:6px}
-input,button{font:inherit;width:100%;min-height:50px;border-radius:12px;border:2px solid #d9bf95;padding:6px 14px}input{font-size:22px;letter-spacing:.05em;background:#fff;color:#33261a}button{margin-top:12px;background:#c94a17;border-color:#c94a17;color:#fff;font-weight:700;cursor:pointer}button:disabled{opacity:.6}
-:focus-visible{outline:4px solid #7ec0f5;outline-offset:2px}#msg{min-height:1.6em;margin:12px 0 0;color:#ffe27a}a{color:#8a3a10;display:inline-block;margin-top:16px;padding:8px 0}</style></head>
-<body><main><form id="f"><h1>칠판 선생님</h1><p>모의고사를 풀고, 스스로 채점하고, 모르는 문제를 배우는 곳이에요.</p><label for="pw">비밀번호</label><input id="pw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" required><label style="font-weight:400;margin-top:10px"><input id="see" type="checkbox" style="width:22px;min-height:22px;height:22px;vertical-align:middle;margin-right:8px">비밀번호 보기</label><button id="go">들어가기</button><p id="msg" role="status"></p></form><a href="../">문학 자료실로 돌아가기</a></main>
+<style>
+:root{color-scheme:light;--board:#1f4d3d;--wood:#b9793f;--wood2:#8d5626;--chalk:#f6f4ea;--yel:#ffe27a;--pink:#ffb3ac;--sky:#a9dcf5;--wall:#f4e6cf;--ink:#33261a;--go:#c94a17;--card:#f7ecd8;--ln:#d9bf95}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--wall);color:var(--ink);font:17px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit;cursor:pointer;min-height:46px;border:2px solid var(--ln);border-radius:12px;background:var(--card);padding:6px 14px}
+button:disabled{opacity:.45;cursor:default}button:disabled[aria-pressed=true]{opacity:1}button.go{background:var(--go);border-color:var(--go);color:#fff;font-weight:700}
+button[aria-pressed=true],button[aria-current=true]{background:var(--board);border-color:var(--board);color:#fff}
+:focus-visible{outline:4px solid #2b7fd0;outline-offset:2px}h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{max-width:1320px;margin:auto;padding:10px 16px;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}header b{font:700 25px/1.1 Gaegu,cursive;margin-right:auto}
+main{max-width:1320px;margin:auto;padding:0 16px 40px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.board{background:var(--board);color:var(--chalk);border:12px solid var(--wood);border-bottom-width:20px;border-radius:10px;box-shadow:inset 0 0 60px #0d2a20,0 7px 0 var(--wood2);padding:18px 22px;font:400 23px/1.45 Gaegu,"Gowun Dodum",cursive}
+.board h1,.board h2{font:700 clamp(28px,3.4vw,38px)/1.15 Gaegu,cursive;color:var(--yel);margin-bottom:10px}.board p+p{margin-top:8px}
+.y{color:var(--yel);font-weight:700}.p{color:var(--pink);font-weight:700}.s{color:var(--sky);font-weight:700}
+.bx{border:2.5px solid var(--chalk);border-radius:14px 10px 16px 9px;padding:8px 14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:10px}
+.board button{background:#0002;border:2.5px dashed #f6f4eaaa;color:var(--chalk);text-align:left;font:700 22px/1.3 Gaegu,cursive}.board button[aria-pressed=true]{border-style:solid;border-color:var(--yel);color:var(--yel)}.board button span{display:block;font:16px/1.5 "Gowun Dodum",sans-serif;color:var(--chalk)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.paper{background:#fff;border-radius:8px;box-shadow:0 2px 10px #0003;overflow:auto}.paper svg{display:block;width:100%}
+.split{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px) and (orientation:landscape){.split{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.split.ex{grid-template-columns:minmax(0,1fr) 300px}.stick{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}}
+.say{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:start;margin-top:16px}.say p{background:#fff;border-radius:16px;padding:12px 16px}
+.panel{background:#fff;border-radius:14px;padding:14px 16px}.panel h2,.panel h3{font:700 24px/1.25 Gaegu,cursive;margin-bottom:8px}
+.ansrow{display:flex;gap:5px;align-items:center;padding:4px 0}.ansrow b{width:34px}.ansrow button{flex:1;padding:0;font-size:21px;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px}.grid button{padding:0;min-height:44px}.grid .f{background:#cfe3d5;border-color:#7fae8f}
+.mk{display:grid;grid-template-columns:52px 1fr auto;gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid #e8d8bb}.mk button{min-width:52px;padding:4px 10px}
+.marks{columns:2 380px;column-gap:36px}.marks .mk{break-inside:avoid}.warn{grid-column:1/-1;color:#a32d10}
+.fb{margin-top:12px;border-radius:12px;padding:12px 16px;background:#fff0e6}.fb.ok{background:#e4f1e6}
+.ch{display:grid;gap:8px;margin-top:12px}.ch .c{background:#fff;border-radius:12px;padding:2px}.ch .c>button{width:100%;text-align:left;border:0;background:none;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ch .c>div{padding:4px 16px 14px}
+.tag{font-size:15px;border-radius:99px;padding:1px 11px;background:#e9dcc2}.tag.t{background:#cfe8d5}.tag.x{background:#ffd3c6}.tag.a{background:var(--board);color:#fff}
+small{font-size:15px}
+form{max-width:460px;margin:8vh auto 0}input[type=text],input[type=password]{font:inherit;font-size:22px;letter-spacing:.05em;width:100%;min-height:50px;border-radius:12px;border:2px solid var(--ln);padding:6px 14px;background:#fff;color:var(--ink)}
+.exams{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:16px}.exams button{background:#fff;text-align:left;padding:14px 18px}.exams b{font:700 27px/1.2 Gaegu,cursive;display:block}
+</style></head><body>
+<header><b>칠판 선생님</b><span id="who"></span><button id="home" hidden>처음 화면</button><a href="../" style="color:inherit;padding:8px 4px">문학 자료실</a></header><main id="m"></main>
 <script>{
-const $=i=>document.getElementById(i),SK='chilpan-pw';let data=null;
-const get=async()=>{if(data)return data;const r=await fetch('data.bin',{cache:'no-cache'});if(!r.ok)throw Error('net');return data=new Uint8Array(await r.arrayBuffer())};
-const open=async pw=>{$('go').disabled=true;$('msg').textContent='여는 중이에요. 잠깐만 기다려 주세요.';
- try{const d=await get(),n=new DataView(d.buffer).getUint32(0),k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(4,20),iterations:n},k0,{name:'AES-GCM',length:256},false,['decrypt']);
-  let p;try{p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(20,32)},key,d.slice(32)))}catch(e){throw Error('pw')}
-  try{sessionStorage.setItem(SK,pw)}catch(e){}
-  const v=new DataView(p.buffer),c=v.getUint32(0);let o=4+c*4;const part=[];for(let i=0;i<c;i++){const l=v.getUint32(4+i*4);part.push(p.subarray(o,o+l));o+=l}
-  const urls=part.slice(1).map(x=>URL.createObjectURL(new Blob([x],{type:'image/png'})));
-  const h=new TextDecoder().decode(part[0]).replace('/*PAGES*/',()=>'const PAGES='+JSON.stringify(urls)+';');
-  document.open();document.write(h);document.close();
- }catch(e){try{sessionStorage.removeItem(SK)}catch(x){}$('go').disabled=false;$('msg').textContent=e.message=='pw'?'비밀번호가 달라요. 다시 확인해 주세요.':'자료를 불러오지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.';if(e.message=='pw')$('pw').select()}};
-$('see').onchange=e=>{$('pw').type=e.target.checked?'text':'password'};
-$('f').onsubmit=e=>{e.preventDefault();open($('pw').value.trim())};
-let s=null;try{s=sessionStorage.getItem(SK)}catch(e){}if(s)open(s);else $('pw').focus();
+const X0=84,Y0=112,PW=674,PH=990,C='①②③④⑤',$=s=>document.querySelector(s),M=$('#m'),SK='chilpan-pw';
+const META={"salt": "y8ECXRYrDuMLWCaO4bk29A==", "n": 2000000, "check": "5LxUoCfqVIPdtlfjYdQKtLz6B8lPjBQsm+lqHAjc", "exams": [{"id": "2023-03", "t": "2023년 3월", "three": [7, 9, 13, 18, 22, 27, 30, 37, 41, 45], "d": "문학 4 · 비문학 3 지문"}]};
+const ls=n=>LES.find(l=>l.n.includes(n)),NAMES={a:'첫째',b:'둘째',t:'선생님'};
+let key=null,who=null,ex=null,G=null,LES=[],PAGES=[],st,view='lock',L=null,step=0,hl=[],sl=false,open={},arm=0,msg='';
+const blank=()=>({a:{},m:{},pg:1,c:-1,sec:0,done:0,w:{},o:{},h:{}});
+const SKEY=(e,w)=>`mock-${e}-g1-${w}`;
+const peek=(e,w)=>{const x=blank();try{Object.assign(x,JSON.parse(localStorage.getItem(SKEY(e,w)))||{})}catch(_){}return x};
+const save=()=>{if(who&&ex)try{localStorage.setItem(SKEY(ex.id,who),JSON.stringify(st))}catch(e){}};
+const un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const dec=(k,d)=>crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)).then(b=>new Uint8Array(b));
+async function unlock(pw){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un64(META.salt),iterations:META.n},k0,{name:'AES-GCM',length:256},false,['decrypt']);
+ await dec(k,un64(META.check));key=k;try{sessionStorage.setItem(SK,pw)}catch(e){}}
+async function loadExam(id){const r=await fetch(id+'.bin',{cache:'no-cache'});if(!r.ok)throw Error('net');
+ const p=await dec(key,new Uint8Array(await r.arrayBuffer())),v=new DataView(p.buffer),c=v.getUint32(0);let o=4+c*4;const part=[];
+ for(let i=0;i<c;i++){const l=v.getUint32(4+i*4);part.push(p.subarray(o,o+l));o+=l}
+ PAGES.forEach(u=>URL.revokeObjectURL(u));G=JSON.parse(new TextDecoder().decode(part[0]));LES=G.sets;
+ PAGES=part.slice(1).map(x=>URL.createObjectURL(new Blob([x],{type:'image/png'})));ex=META.exams.find(e=>e.id==id);st=peek(id,who)}
+const img=p=>`<image href="${PAGES[p-1]}" x="${X0}" y="${Y0}" width="${PW}" height="${PH}"/>`;
+const box=(p,x,y,w,h,ex='')=>`<div class="paper"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="시험지 ${p}쪽">${img(p)}${ex}</svg></div>`;
+const marks=b=>hl.filter(r=>r[0]==b[0]&&r[1]>=b[1]-4&&r[1]<b[1]+b[3]).map(r=>`<rect x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}" fill="#ffd400" opacity=".42"/>`).join('');
+const slash=(b,s)=>s.filter(q=>q[0]==b[0]&&q[1]>=b[1]&&q[1]<b[1]+b[3]+8).map(q=>`<line x1="${q[1]+2}" y1="${q[2]-1}" x2="${q[1]-2}" y2="${q[3]+1}" stroke="#e0351b" stroke-width="1.8"/>`).join('');
+const boxes=(bs,f)=>`<div style="display:grid;gap:10px">${bs.map(b=>box(...b,f?f(b):'')).join('')}</div>`;
+const top0=p=>p==1?120:161,col=(p,c,ex)=>box(p,c==1?421:84,top0(p),337,1102-top0(p),ex||'');
+const CH='<svg viewBox="0 0 100 130" aria-hidden="true"><g stroke="#33261a" stroke-width="3" stroke-linecap="round"><path d="M26 72Q8 78 10 94M74 70Q92 62 90 42" fill="none"/><rect x="26" y="12" width="48" height="96" rx="12" fill="#fffdf5"/><path d="M27 84h46v14q0 10-10 10H37q-10 0-10-10z" fill="#ffb3ac"/><path d="M40 108v14M60 108v14" fill="none"/><circle cx="40" cy="44" r="9" fill="#a9dcf5"/><circle cx="61" cy="44" r="9" fill="#a9dcf5"/><path d="M42 62q8 8 17 0" fill="none"/></g><circle cx="40" cy="45" r="3"/><circle cx="61" cy="45" r="3"/></svg>';
+const say=t=>`<div class="say">${CH}<p>${t}</p></div>`;
+const B=(a,t,x='')=>`<button data-a="${a}" ${x}>${t}</button>`;
+const count=()=>Object.keys(st.a).length,pt=n=>G.three.includes(n)?3:2,score=(s,three)=>{let t=0;for(let n=1;n<46;n++)if(s.m[n]&&s.m[n]!='x')t+=three.includes(n)?3:2;return t};
+const V={
+lock(){M.innerHTML=`<form class="board" id="f"><h1>칠판 선생님</h1><p>모의고사를 풀고, 스스로 채점하고, 모르는 문제를 배우는 곳이에요.</p><label for="pw"><b>비밀번호</b></label><input id="pw" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" required><label class="row" style="margin-top:8px"><input id="see" type="checkbox" style="width:22px;height:22px">비밀번호 보기</label><button id="go" class="go" data-k style="width:100%;margin-top:10px;background:var(--go);border:0;text-align:center">들어가기</button><p id="msg" role="status" class="y" style="min-height:1.5em">${msg}</p></form>`;
+ $('#see').onchange=e=>{$('#pw').type=e.target.checked?'text':'password'};$('#pw').focus();
+ $('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#msg').textContent='여는 중이에요. 잠깐만 기다려 주세요.';try{await unlock($('#pw').value.trim());view='home';draw(1)}catch(x){$('#go').disabled=false;$('#msg').textContent='비밀번호가 달라요. 다시 확인해 주세요.';$('#pw').select()}}},
+home(){M.innerHTML=!who?`<div class="board"><h1>고1 국어 모의고사</h1><p>전체 풀기 → 스스로 채점하기 → 모르는 문제 배우기</p><p class="y">누가 공부할 거야?</p><div class="row" style="margin-top:14px">${B('who:a','첫째')+B('who:b','둘째')+B('who:t','선생님 (수업 준비)')}</div></div>${say('이름을 고르면 기록이 따로 저장돼. 선생님은 풀지 않고 바로 풀이를 볼 수 있어.')}`
+ :`<div class="board"><h1>어떤 시험을 볼까?</h1><p>${who=='t'?'시험을 고르면 바로 풀이 목록이 열려요.':'한 번에 다 안 풀어도 돼. 누르면 하던 데서 이어져.'}</p><p class="y" role="status">${msg}</p></div><div class="exams">${META.exams.map(e=>{const s=peek(e.id,who),n=Object.keys(s.a).length,m=Object.keys(s.m).length;return B('ex:'+e.id,`<b>${e.t}</b>${who=='t'?e.d:s.done?`채점 끝! <strong>${score(s,e.three)}점</strong> · 풀이 보러 가기`:m?`채점 중 ${m}/45`:n?`푸는 중 ${n}/45`:'아직 안 풀었어'}`)}).join('')}</div><p style="margin-top:14px">${B('who:','다른 사람으로 바꾸기')}</p>`},
+start(){M.innerHTML=`<div class="board"><h1>${ex.t} 고1 국어</h1><p><span class="y">1. 풀기</span> ${count()}/45 문제 표시함</p><p><span class="y">2. 채점</span> ${Object.keys(st.m).length}/45 문제 채점함</p><p><span class="y">3. 풀이</span> 모르는 문제를 쌤이랑 다시 보기</p></div>${say(count()||st.done?'다시 왔구나! 하던 데서 이어서 하면 돼.':'고등학생 시험이라 어려운 게 당연해. 모르는 건 표시해 두고 끝까지 가 보는 게 목표야. 실제 시험 시간은 80분이야.')}<div class="row" style="margin-top:14px">${B('go:exam',count()?'이어서 풀기':'화면으로 풀기','class="go"')}${B('go:mark','채점하기')}${st.done?B('go:result','풀이 보러 가기'):''}${B('reset',arm?'정말? 한 번 더 누르면 기록이 지워져':'처음부터 다시')}${B('go:home','다른 시험')}</div><p style="margin-top:12px"><small>종이에 풀었으면 바로 "채점하기"로 가면 돼.</small></p>`},
+exam(){const p=st.pg,qs=Object.keys(G.Q).map(Number).filter(n=>G.Q[n][0]==p&&(st.c<0||G.Q[n][1]==st.c)).sort((a,b)=>a-b);
+ M.innerHTML=`<div class="row" style="margin-bottom:10px">${B('mv:-1','이전',p==1&&st.c<1?'disabled':'')}<b>${p}쪽${st.c<0?'':st.c?' 오른쪽':' 왼쪽'} / ${G.np}쪽</b>${B('mv:1','다음',p==G.np&&st.c?(st.c==1||st.c<0?'disabled':''):'')}${B('zoom',st.c<0?'크게 보기':'한 쪽 다 보기')}<span id="clk"></span></div>
+ <div class="split ex">${st.c<0?box(p,X0,top0(p),PW,1102-top0(p)):col(p,st.c)}<div class="stick"><div class="panel"><h2>답 표시하기</h2>${qs.length?qs.map(n=>`<div class="ansrow"><b>${n}</b>${[1,2,3,4,5].map(k=>B(`an:${n}:${k}`,C[k-1],`aria-pressed="${st.a[n]==k}" aria-label="${n}번 ${k}"`)).join('')}</div>`).join(''):'<p>여기는 지문만 있어. 읽고 넘어가자.</p>'}</div>
+ <div class="panel" style="margin-top:12px"><h3>전체 ${count()}/45</h3><div class="grid">${Array.from({length:45},(_,i)=>B(`jp:${i+1}`,i+1,`class="${st.a[i+1]?'f':''}"`)).join('')}</div><p style="margin-top:12px">${B('go:mark','다 풀었어, 채점하기','class="go" style="width:100%"')}</p></div></div></div>`;clk()},
+mark(){const n=Object.keys(st.m).length;M.innerHTML=`<div class="board"><h1>스스로 채점하기</h1><p>내 답과 정답을 비교해서 직접 표시해 봐.</p><p><span class="y">○</span> 알고 맞힘 · <span class="s">△</span> 찍어서 맞힘, 헷갈림 · <span class="p">×</span> 틀림, 못 풂</p></div>${say('△를 솔직하게 표시하는 게 제일 중요해. 찍어서 맞힌 문제가 다음 시험에서 틀리는 문제거든.')}
+ <div class="panel marks" style="margin-top:16px">${G.key.map((k,i)=>{const q=i+1,a=st.a[q],m=st.m[q],bad=m&&a&&((m=='x')==(a==k));return`<div class="mk"><b>${q}번</b><span>내 답 ${a?C[a-1]:'-'} · 정답 <b>${C[k-1]}</b>${pt(q)==3?' <small>[3점]</small>':''}</span><span class="row" style="gap:5px;flex-wrap:nowrap">${[['o','○','알고 맞힘'],['d','△','찍거나 헷갈림'],['x','×','틀림']].map(z=>B(`mk:${q}:${z[0]}`,z[1],`aria-pressed="${m==z[0]}" aria-label="${q}번 ${z[2]}"`)).join('')}</span>${bad?'<span class="warn">답이랑 표시가 안 맞아. 다시 한번 볼래?</span>':''}</div>`}).join('')}</div>
+ <div class="row" style="margin-top:16px">${B('go:result',n<45?`${45-n}문제 남았어`:'채점 끝! 결과 보기',n<45?'disabled':'class="go"')}</div>`},
+result(){const T=who=='t',W=Array.from({length:45},(_,i)=>i+1).filter(n=>T||st.m[n]&&st.m[n]!='o');const s=score(st,G.three);if(!T){st.done=1;save()}
+ const A=W.filter(n=>ls(n)),R=W.filter(n=>!ls(n));
+ M.innerHTML=`<div class="board"><h1>${ex.t} ${T?'풀이':`점수 ${s}점`}</h1>${T?'<p>지문 수업과 선지 풀이를 채점 없이 볼 수 있어요.</p>':`<p>다시 볼 문제 <span class="p">${W.length}개</span></p><p>점수보다 지금부터가 진짜 공부야!</p>`}</div>
+ ${LES.map(l=>{const w=l.n.filter(n=>W.includes(n));return`<div class="panel" style="margin-top:16px"><h2>${l.n[0]}~${l.n[l.n.length-1]}번 ${l.t}</h2><p>${l.kind} · ${l.n.length}문제${T?'':w.length?` · 다시 볼 문제: <b>${w.join(', ')}번</b>`:' · 전부 알고 맞혔어!'}</p><div class="row" style="margin-top:10px">${B('ls:'+l.id+':0',l.lit?'작품 이해부터 하기':'지문 읽기부터 하기','class="go"')}${(T?l.n:w).map(n=>B(`ls:${l.id}:q${n}`,n+'번 풀이')).join('')}</div></div>`}).join('')}
+ ${R.length?`<div class="panel" style="margin-top:16px"><h2>아직 쌤 풀이가 없는 문제</h2><p>${R.map(n=>`${n}번 ${C[G.key[n-1]-1]}`).join(' · ')}</p><p><small>화법, 작문, 문법 문제야. 해설지를 보거나 물어봐.</small></p></div>`:''}<p style="margin-top:16px">${B('go:home','다른 시험 고르기')}</p>`},
+lesson(){const l=L,N=l.steps.length,tot=N+1+l.n.length,poem=l.lit;let left='',right='';const ok=l.id+step;
+ if(step<N){const s=l.steps[step];
+  if(!s.box)left=boxes(l.pages);
+  else left=boxes(s.box,sl&&s.sl?p=>slash(p,s.sl):null)+(s.sl?`<div class="row" style="margin-top:10px">${B('sl',sl?'빗금 지우기':'끊어 읽기 보기',`aria-pressed="${sl}"`)}<small>${sl?'빗금마다 잠깐 쉬면서 소리 내어 읽어 봐.':'먼저 네가 종이에 빗금을 그어 보고 비교해 봐.'}</small></div>`:'');
+  right=`<div class="board"><h2>${s.t}</h2>${s.b||''}`;
+  if(s.words)right+=`<div class="words">${s.words.map((w,i)=>B(`w:${i}`,`${w[0]}<span>${st.w[ok+i]?w[1]:'무슨 뜻일까? 눌러 봐'}</span>`,`aria-pressed="${!!st.w[ok+i]}"`)).join('')}</div>`;
+  if(s.ask)right+=`<p><span class="s">읽으면서 찾기</span><br>${s.ask}</p>`;
+  if(st.h[ok]&&s.line&&(!s.o||st.o[ok]==1))right+=`<p class="bx" style="margin-top:10px"><span class="y">${poem?'정리':'중심 내용'}</span>: ${s.line}</p>`;
+  right+='</div>';
+  if(s.ask)right+=st.h[ok]?say(s.talk):say('먼저 왼쪽이나 위의 글을 읽고, 질문의 답을 찾아봐. 찾았으면 눌러서 확인!')+`<p style="margin-top:12px">${B('h','찾았어! 쉬운 설명 보기','class="go"')}</p>`;else right+=say(s.say);
+  if(s.o&&st.h[ok]){const d=st.o[ok];right+=`<div class="panel" style="margin-top:14px"><h3>이 문단의 중심 내용은?</h3><div class="ch" style="margin:0">${s.o.map((o,i)=>B(`o:${i}`,o,`style="text-align:left" aria-pressed="${d==1&&s.line&&i==s.ok}" ${d==1?'disabled':''}`)).join('')}</div>${d==1?'<p class="fb ok">맞아! 칠판에 한 줄로 적어 뒀어. 종이에도 써 봐.</p>':d==2?'<p class="fb">그건 지문에 안 나오거나 중심이 아니야. 문단 전체를 덮는 말을 골라 봐.</p>':''}</div>`}
+ }else if(step==N){left=boxes(l.pages);right=`<div class="board"><h2>${poem?'작품 한눈에 보기':'지문 한눈에 보기'}</h2>${l.steps.map(s=>s.line?`<p><span class="y">${s.t}</span><br>${s.line}</p>`:'').join('')}</div>${say('칠판을 가리고 네 말로 설명해 봐. 설명할 수 있으면 문제는 훨씬 쉬워져!')}`}
+ else{const n=l.n[step-N-1],q=l.q[n],my=st.a[n],k=G.key[n-1];left=`${boxes(q.box)}<div style="margin-top:12px">${boxes(l.pages,marks)}</div>`;
+  right=`<div class="board"><h2>${n}번: ${q.ask}</h2><p>${q.tip}</p></div>${say(st.h['q'+n]?'선지를 하나씩 눌러 봐. 근거가 되는 부분에 형광펜이 칠해져.':'이 힌트를 보고 한 번 더 골라 봐. '+(my?`처음에 고른 답은 ${C[my-1]}번이었어.`:''))}`;
+  if(!st.h['q'+n])right+=`<div class="panel" style="margin-top:14px"><h3>다시 풀기</h3><div class="ansrow">${C.split('').map((c,i)=>B(`re:${n}:${i+1}`,c,`aria-label="${i+1}번"`)).join('')}</div><p style="margin-top:8px">${B(`sh:${n}`,'바로 풀이 보기')}</p></div>`;
+  else{const r=st.h['q'+n];right+=`<p class="fb ${r==k?'ok':''}">${r==k?'정답! ':r=='s'?'':'아깝다! '}답은 <b>${C[k-1]}</b>번이야. 왜 그런지 선지를 하나씩 확인하자.</p><div class="ch">${q.c.map((c,i)=>{const o=open[n+'-'+i];return`<div class="c"><button data-a="op:${n}:${i}" aria-expanded="${!!o}"><b style="font-size:22px">${C[i]}</b><span class="tag ${c[0]?'t':'x'}">${c[0]?'○ 맞는 말':'× 틀린 말'}</span>${i+1==k?'<span class="tag a">정답</span>':''}${i+1==my?'<span class="tag">처음 고른 답</span>':''}</button>${o?`<div><p><b>근거: ${c[1]}</b></p><p>${c[2]}</p>${c[3]?`<p style="margin-top:6px"><span class="tag">함정: ${c[3]}</span></p>`:''}${c[4].length?`<p style="margin-top:8px">${B('see','형광펜 친 곳 보기')}</p>`:''}</div>`:''}</div>`}).join('')}</div>`}}
+ const nm=i=>i<N?l.steps[i].t:i==N?'한눈에 보기':l.n[i-N-1]+'번 풀이';
+ M.innerHTML=`<div class="row" style="margin-bottom:12px">${B('go:result','풀이 목록')}<label class="row"><span>바로 가기</span><select id="sel" style="font:inherit;min-height:46px;border-radius:12px;border:2px solid var(--ln);padding:4px 8px;max-width:240px;background:#fff;color:inherit">${Array.from({length:tot},(_,i)=>`<option value="${i}" ${i==step?'selected':''}>${nm(i)}</option>`).join('')}</select></label><span style="margin-left:auto">${step+1} / ${tot}</span></div><div class="split"><div class="${step>N?'':'stick'}" id="left">${left}</div><div>${right}<div class="row" style="margin-top:18px">${B('st:-1','이전',step?'':'disabled')}${step<tot-1?B('st:1','다음','class="go" style="flex:1"'):B('go:result','이 지문 끝! 목록으로','class="go" style="flex:1"')}</div></div></div>`;
+ $('#sel').onchange=e=>{step=+e.target.value;hl=[];sl=false;draw(1)}}
+};
+function clk(){const e=$('#clk');if(e)e.textContent=`푼 시간 ${Math.floor(st.sec/60)}분`}
+function draw(top){$('#home').hidden=view=='home'||view=='lock';$('#who').textContent=who?NAMES[who]:'';V[view]();save();if(top)scrollTo(0,0)}
+setInterval(()=>{if(view=='exam'&&!document.hidden){st.sec++;if(st.sec%10==0)save();clk()}},1000);
+$('#home').onclick=()=>{arm=0;msg='';view=view=='start'||who=='t'?'home':'start';if(!ex)view='home';draw(1)};
+M.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,x,y]=b.dataset.a.split(':');let top=0;const ky=b.dataset.a;
+ if(a=='who'){who=x||null;ex=null;msg='';view='home';top=1}
+ if(a=='ex'){b.disabled=true;b.querySelector('b').textContent='여는 중…';msg='';try{await loadExam(x);view=who=='t'?'result':peek(x,who).done?'result':'start'}catch(_){msg='시험지를 불러오지 못했어. 인터넷을 확인하고 다시 눌러 줘.'}top=1}
+ if(a=='go'){view=x;if(x=='home')ex=null;if(x=='exam'&&st.c<0&&innerWidth<700)st.c=0;top=1}
+ if(a=='reset'){if(arm){st=blank();arm=0}else arm=1}else arm=0;
+ if(a=='mv'){const d=+x;if(st.c<0)st.pg+=d;else{let i=(st.pg-1)*2+st.c+d;st.pg=(i>>1)+1;st.c=i&1}st.pg=Math.max(1,Math.min(G.np,st.pg));top=1}
+ if(a=='zoom')st.c=st.c<0?0:-1;
+ if(a=='an'){if(st.a[x]==y)delete st.a[x];else st.a[x]=+y}
+ if(a=='jp'){st.pg=G.Q[x][0];if(st.c>=0)st.c=G.Q[x][1];top=1}
+ if(a=='mk')st.m[x]=y;
+ if(a=='ls'){L=LES.find(l=>l.id==x);step=y[0]=='q'?L.steps.length+1+L.n.indexOf(+y.slice(1)):0;hl=[];sl=false;view='lesson';top=1}
+ if(a=='st'){step+=+x;hl=[];sl=false;top=1}
+ if(a=='w')st.w[L.id+step+x]=1;if(a=='sl')sl=!sl;if(a=='h')st.h[L.id+step]=1;
+ if(a=='o')st.o[L.id+step]=+x==L.steps[step].ok?1:2;
+ if(a=='re')st.h['q'+x]=+y;if(a=='sh')st.h['q'+x]='s';
+ if(a=='op'){const k=x+'-'+y,was=open[k];open={};hl=[];if(!was){open[k]=1;hl=L.q[x].c[y][4]}}
+ if(a=='see'){const r=$('#left rect');if(r)r.scrollIntoView({block:'center',behavior:'smooth'});return}
+ draw(top);if(!top){const f=document.querySelector(`[data-a="${ky}"]`);if(f)f.focus({preventScroll:true})}};
+(async()=>{let p=null;try{p=sessionStorage.getItem(SK)}catch(e){}if(p){M.textContent='여는 중이에요…';try{await unlock(p);view='home'}catch(e){view='lock'}}draw()})();
 }</script></body></html>
