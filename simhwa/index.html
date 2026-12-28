@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>심화반 비문학 수업 · 한우리 안산단원지부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="k"><a href="../">← 처음으로</a> · 한우리 안산단원지부</div>
+  <h1>심화반 비문학 수업</h1>
+  <p>학년을 고르면 교재 차례대로 수업 페이지가 나와요. 지문을 띄워 놓고 문단별로 이해시킨 뒤, 선지마다 근거를 짚으며 문제를 풀어요.</p>
+</div></header>
+
+<style>
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-56px}
+@media(max-width:760px){.grades{grid-template-columns:minmax(0,1fr)}}
+.gc{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);text-decoration:none;box-shadow:0 10px 26px rgba(60,30,0,.1)}
+.gc:hover,.gc:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.cov{aspect-ratio:3/4;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:10px 8px;font-weight:700;box-shadow:inset -6px 0 0 rgba(0,0,0,.12)}
+.cov b{font-family:"Gowun Batang",serif;font-size:26px;line-height:1}
+.cov span{font-size:12px;line-height:1.3}
+.c1{background:#f07b1d;color:#fff}.c2{background:#1d1a17;color:#fff}.c3{background:#fff;color:#b9560b;border:2px solid #eadccd}
+.gc h2{font-size:24px}
+.gc p{margin:4px 0 8px;color:var(--mut);font-size:15px}
+.prog{font-size:14px;font-weight:700;color:var(--ord)}
+.how{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+.how div{border-top:3px solid var(--or);padding-top:10px}
+.how b{display:block;font-size:17px}
+.how span{color:var(--mut);font-size:15px}
+</style>
+<main class="wrap">
+ <div class="grades" id="g"></div>
+ <div class="how">
+  <div><b>① 지문 이해</b><span>핵심어·중심 문장·어휘 뜻을 켜고 끄며 문단마다 요약해요.</span></div>
+  <div><b>② 글의 구조</b><span>문단 사이의 관계를 구조도로 보고 주제를 찾아요.</span></div>
+  <div><b>③ 문제 풀이</b><span>선지를 누르면 정답·오답 이유와 지문 속 근거 문장이 표시돼요.</span></div>
+ </div>
+</main>
+<footer><div class="wrap">수업 페이지는 교재 지문과 해설을 담고 있어 선생님용 비밀번호로 열려요. 한우리 안산단원지부 031 413 1919</div></footer>
+<script src="books.js"></script>
+<script>
+{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cls={j1:'c1',j2:'c2',j3:'c3'};
+document.getElementById('g').innerHTML=Object.entries(BOOKS).map(([k,b])=>{
+ const n=b.parts.reduce((a,p)=>a+p.days.reduce((x,d)=>x+d[1].length,0),0);
+ return `<a class="gc" href="${k}/"><div class="cov ${cls[k]}"><b>${E(b.grade)}</b><span>${E(b.short)}</span></div><div><h2>${E(b.grade)}</h2><p>${E(b.book)}</p><span class="prog">지문 ${n}개 중 ${b.ready.length}개 준비됨</span></div></a>`}).join('');
+}
+</script>
+</body>
+</html>

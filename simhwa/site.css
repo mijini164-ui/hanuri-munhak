@@ -1,0 +1,13 @@
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#17130f);--card:light-dark(#fff,#221d18);--ink:light-dark(#1d1a17,#f2ebe3);--mut:light-dark(#6b625a,#b5aa9f);--or:#f07b1d;--ord:light-dark(#b9560b,#ffb06b);--orl:light-dark(#fde7d3,#43291a);--line:light-dark(#eadccd,#3a3029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--or);color:#fff;padding:28px 0 84px}
+.top .k{font-weight:500;opacity:.95;font-size:15px}
+.top .k a{color:#fff}
+.top h1{font-size:clamp(30px,6vw,46px);margin:8px 0 10px}
+.top p{margin:0;max-width:640px;opacity:.95}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 40px;color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -4,221 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>모의고사 국어 자료실 · 한우리 안산단원지부</title>
+<title>국어 수업 자료실 · 한우리 안산단원지부</title>
+<script>{const go=()=>{if(location.hash.length>1)location.replace('moui.html'+location.hash)};go();addEventListener('hashchange',go)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 학원 선생님이 아이에게 건네는 친절한 공부 노트
-   IDEA: 한우리 오렌지 표지의 '자료실 공책' — 탭 두 장(문학 개관 / 비문학 자료)
-   PICTURE: 표지 띠의 갈래·분야 숫자 막대(무엇이 얼마나 나왔는지)
-   COLOUR/TYPE: 오렌지 #f07b1d + 먹색 + 종이색, 제목 Gowun Batang, 본문 Noto Sans KR
-   LAYOUT: 한 줄 흐름(휴대폰 우선), 넓은 화면은 카드 2열 */
 :root{color-scheme:light dark;--bg:light-dark(#fffaf4,#17130f);--card:light-dark(#fff,#221d18);--ink:light-dark(#1d1a17,#f2ebe3);--mut:light-dark(#6b625a,#b5aa9f);--or:#f07b1d;--ord:light-dark(#b9560b,#ffb06b);--orl:light-dark(#fde7d3,#43291a);--line:light-dark(#eadccd,#3a3029)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Gowun Batang",serif;line-height:1.2;margin:0;text-wrap:balance}
+h1,h2{font-family:"Gowun Batang",serif;line-height:1.15;margin:0}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
-button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{background:var(--or);color:#fff;padding:28px 0 0}
+.top{background:var(--or);color:#fff;padding:34px 0 90px}
 .top .k{font-weight:500;opacity:.92;font-size:15px}
-.top h1{font-size:clamp(30px,6vw,46px);margin:6px 0 10px}
-.top p{margin:0 0 18px;max-width:640px;opacity:.95}
-.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding-bottom:22px}
-.bar{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
-.bar b{display:block;font-size:22px;font-family:"Gowun Batang",serif}
-.bar span{font-size:13.5px}
-.tabs{display:flex;gap:6px;overflow-x:auto}
-.tab{flex:none;background:rgba(255,255,255,.18);border:0;border-radius:14px 14px 0 0;padding:12px 16px;font-weight:700;cursor:pointer;min-height:48px;color:#fff}
-.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
-.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.top h1{font-size:clamp(32px,6vw,50px);margin:8px 0 10px}
+.top p{margin:0;max-width:620px;opacity:.95}
 </style>
+<header class="top"><div class="wrap">
+  <div class="k">한우리 안산단원지부</div>
+  <h1>국어 수업 자료실</h1>
+  <p>선생님들이 수업에서 함께 쓰는 자료를 모아 둔 곳이에요. 들어갈 곳을 골라 주세요.</p>
+</div></header>
+
 <style>
-main{padding:22px 0 40px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.search{flex:1 1 260px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
-.search:focus{outline:none;border-color:var(--or)}
-select{min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;cursor:pointer;min-height:40px;font-size:15px}
-.chip[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff;font-weight:700}
-.chip:focus-visible,.more:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.count{color:var(--mut);font-size:14.5px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:14px;padding:16px 18px}
-.card h3{font-size:20px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--mut);margin:6px 0 8px}
-.pill{background:var(--orl);color:var(--ord);border-radius:6px;padding:1px 8px;font-weight:700}
-.theme{margin:0 0 6px}.theme b{color:var(--ord);margin-right:6px}
-.card p{margin:0 0 8px}
-.where{font-size:14px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
-.more{background:none;border:1.5px solid var(--or);color:var(--ord);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px;margin-top:6px}
-.detail{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:15.5px}
-.detail h2{font-size:20px;border-bottom:2px solid var(--or);padding-bottom:4px;margin:4px 0 6px}
-.detail .cat,.detail .exs{display:none}.detail .by,.detail .ref{color:var(--mut);font-size:14px}
-.detail h3{font-size:16.5px;color:var(--ord);margin:14px 0 4px}
-.detail table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0}
-.detail th,.detail td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
-.detail th{background:var(--orl);white-space:nowrap}
-.empty{color:var(--mut);padding:30px 0;text-align:center}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:-62px}
+@media(max-width:720px){.doors{grid-template-columns:minmax(0,1fr)}}
+.door{display:flex;flex-direction:column;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(60,30,0,.12);min-height:100%}
+.door:hover,.door:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.door svg{display:block;width:100%;height:auto;background:var(--orl)}
+.door .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.door h2{font-size:clamp(24px,3vw,30px)}
+.door p{margin:0;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--orl);color:var(--ord);font-weight:700;font-size:14px;border-radius:8px;padding:2px 10px}
+.go{margin-top:auto;align-self:flex-start;background:var(--or);color:#fff;font-weight:700;border-radius:12px;padding:10px 18px}
+.lockt{font-size:14px;color:var(--ord);font-weight:700}
 </style>
-<style>
-.fi{background:var(--orl);border-radius:14px;padding:14px 18px;margin-bottom:14px}
-.fi b{color:var(--ord)}
-.rc ol{margin:4px 0 10px;padding-left:1.2em}.rc li{margin:3px 0}
-.rc dl{margin:6px 0 10px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:15px}
-.rc dt{font-weight:700;color:var(--ord)}.rc dd{margin:0}
-@media(max-width:480px){.rc dl{grid-template-columns:minmax(0,1fr)}.rc dd{margin-bottom:6px}}
-.bg{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
-.bg b{color:var(--ord)}
-.lab{font-size:13.5px;font-weight:700;color:var(--mut);margin:10px 0 2px}
-.jl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(max-width:760px){.jl{grid-template-columns:minmax(0,1fr)}}
-.jl a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;min-height:48px}
-.jl a:hover,.jl a:focus-visible{border-color:var(--or);outline:none}
-.jl b{font-size:16.5px}.jl span{color:var(--mut);font-size:14px}
-.xb{background:var(--or);color:#fff!important;border-radius:6px;padding:0 7px;font-size:12.5px!important;font-weight:700}
-.back{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;min-height:44px;margin-bottom:10px}
-.jd{border-top:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.jd .cat{display:block;color:var(--ord);font-size:13.5px;font-weight:700}
-.jd .exs{display:block}.jd .ex{display:inline-block;background:var(--or);color:#fff;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin:4px 6px 4px 0}
-.jd .poem{font-family:"Gowun Batang",serif;font-size:17px;line-height:1.9;background:var(--bg);border-radius:10px;padding:14px 16px;margin:6px 0 12px}
-.jd .hw{display:block;max-width:100%;height:auto;margin:10px auto;border:1px solid var(--line);border-radius:8px;background:#fff}
-.jd h2{font-size:24px}.jd .note{color:var(--mut);font-size:14px}.jd p.li{padding-left:12px}
-footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mut);font-size:14px}
-</style>
-<style>
-.grades{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-.gbtn{border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;cursor:pointer;min-height:44px}
-.gbtn[aria-pressed=true]{background:#fff;color:var(--ord);border-color:#fff}
-.gbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.xs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
-.x{font-size:13px;border-radius:6px;padding:1px 8px;background:var(--orl);color:var(--ord);font-weight:700}
-.x.o{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:500}
-.x.j{background:var(--or);color:#fff}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-a.more{display:inline-flex;align-items:center;text-decoration:none}
-.dv h2{font-size:clamp(24px,4vw,32px)}
-.exl{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:8px}
-.exl li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:12px;padding:10px 14px}
-.exl b{color:var(--ord)}
-.note2{color:var(--mut);font-size:14.5px}
-a.more.pdf{background:#fff;color:var(--ord);border:2px solid var(--or)}
-.exl a{color:var(--ord);font-weight:700}
-#jd .exs,#jd .cat,#jd .by,#jd section>h2{display:none}
-#jd{margin-top:6px}
-</style>
-<header class="top">
- <div class="wrap">
-  <div class="k">한우리 안산단원지부 · 모의고사 국어 자료실</div>
-  <h1>모의고사 문학 자료실</h1>
-  <p>학년을 고르면 그 학년 모의고사에 나온 문학 작품 개관을 볼 수 있어요. 지부에서 정리한 문학자료도 작품마다 함께 붙어 있고, 작품마다 PDF로 받을 수 있어요.</p>
-  <div class="grades" id="grades" role="group" aria-label="학년 고르기">
-   <button class="gbtn" data-g="고1">고1</button><button class="gbtn" data-g="고2">고2</button><button class="gbtn" data-g="고3">고3 · 수능</button>
-  </div>
-  <div class="bars" id="bars"></div>
-  <div class="tabs" role="tablist">
-   <button class="tab" role="tab" id="t-lit" aria-controls="v-lit">문학</button>
-   <button class="tab" role="tab" id="t-read" aria-controls="v-read">시험지 받기</button>
-   <a class="tab" href="chilpan/" style="text-decoration:none">칠판 선생님 (비밀번호)</a>
-  </div>
- </div>
-</header>
 <main class="wrap">
- <section id="v-lit" role="tabpanel" aria-labelledby="t-lit">
-  <div class="tools">
-   <input class="search" id="q" type="search" placeholder="작품명이나 작가로 찾기 (예: 운수 좋은 날, 윤동주)" aria-label="작품 검색">
-   <select id="ex" aria-label="시험 회차"></select>
-  </div>
-  <div class="chips" id="gchips"></div>
-  <p class="count" id="lcount"></p>
-  <div class="grid" id="lgrid"></div>
- </section>
- <section id="v-read" role="tabpanel" aria-labelledby="t-read" hidden>
-  <div class="fi"><b>시험지와 해설지는 EBSi에서 받아요.</b> 학력평가 문제지는 EBSi에서만 내려받도록 되어 있어서 이 페이지에는 올리지 않았어요. EBSi에 로그인한 뒤 <b>학년 → 기출문제 → 연도 → 월 → 국어</b>를 고르면 문제지와 정답·해설을 무료로 받을 수 있어요.<br><a class="more" style="margin-top:10px" href="https://www.ebsi.co.kr/ebs/xip/xipc/previousPaperList.ebs" target="_blank" rel="noopener">EBSi 기출문제 페이지 열기</a></div>
-  <p class="count" id="rcount"></p>
-  <div class="grid" id="rgrid"></div>
- </section>
- <section id="v-work" hidden>
-  <button class="back" id="wback">← 목록으로</button>
-  <div class="dv" id="wbody"></div>
- </section>
+ <div class="doors">
+  <a class="door" href="moui.html">
+   <svg viewBox="0 0 400 150" aria-hidden="true">
+    <rect x="70" y="22" width="120" height="108" rx="8" fill="#fff" stroke="#e7cbb0" stroke-width="2"/>
+    <rect x="84" y="38" width="70" height="8" rx="4" fill="#f07b1d"/>
+    <g fill="#d9c3ad"><rect x="84" y="56" width="92" height="5" rx="2.5"/><rect x="84" y="68" width="86" height="5" rx="2.5"/><rect x="84" y="80" width="92" height="5" rx="2.5"/><rect x="84" y="92" width="60" height="5" rx="2.5"/><rect x="84" y="108" width="80" height="5" rx="2.5"/></g>
+    <rect x="210" y="22" width="120" height="108" rx="8" fill="#fff" stroke="#e7cbb0" stroke-width="2"/>
+    <g fill="#d9c3ad"><rect x="224" y="38" width="92" height="5" rx="2.5"/><rect x="224" y="50" width="80" height="5" rx="2.5"/><rect x="224" y="62" width="92" height="5" rx="2.5"/></g>
+    <g fill="none" stroke="#f07b1d" stroke-width="3"><circle cx="232" cy="88" r="7"/><circle cx="232" cy="108" r="7"/></g>
+    <g fill="#d9c3ad"><rect x="246" y="85" width="64" height="5" rx="2.5"/><rect x="246" y="105" width="54" height="5" rx="2.5"/></g>
+    <rect x="300" y="96" width="44" height="40" rx="7" fill="#1d1a17"/><path d="M309 96v-10a13 13 0 0 1 26 0v10" fill="none" stroke="#1d1a17" stroke-width="6"/><circle cx="322" cy="114" r="5" fill="#f07b1d"/>
+   </svg>
+   <div class="b">
+    <h2>모의고사 문학 자료실</h2>
+    <p>고1·고2·고3·수능 모의고사에 나온 문학 작품 개관, 지부 문학 정리 자료, 작품별 PDF예요.</p>
+    <div class="tags"><span class="tag">고1</span><span class="tag">고2</span><span class="tag">고3 · 수능</span></div>
+    <span class="lockt">선생님용 비밀번호가 필요해요</span>
+    <span class="go">모의고사 자료실로</span>
+   </div>
+  </a>
+  <a class="door" href="simhwa/">
+   <svg viewBox="0 0 400 150" aria-hidden="true">
+    <g transform="translate(60 30)"><rect width="78" height="104" rx="6" fill="#f07b1d"/><rect x="10" y="14" width="58" height="22" rx="4" fill="#fff"/><text x="39" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#b9560b" font-family="sans-serif">중1</text><rect x="10" y="80" width="40" height="6" rx="3" fill="#ffd7b5"/></g>
+    <g transform="translate(160 22)"><rect width="78" height="112" rx="6" fill="#1d1a17"/><rect x="10" y="14" width="58" height="22" rx="4" fill="#fff"/><text x="39" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1a17" font-family="sans-serif">중2</text><rect x="10" y="88" width="40" height="6" rx="3" fill="#6b625a"/></g>
+    <g transform="translate(260 30)"><rect width="78" height="104" rx="6" fill="#fff" stroke="#e7cbb0" stroke-width="2"/><rect x="10" y="14" width="58" height="22" rx="4" fill="#fde7d3"/><text x="39" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#b9560b" font-family="sans-serif">중3</text><rect x="10" y="80" width="40" height="6" rx="3" fill="#eadccd"/></g>
+   </svg>
+   <div class="b">
+    <h2>심화반 비문학 수업</h2>
+    <p>지문을 띄워 놓고 핵심어·중심 문장·글의 구조를 짚고, 선지마다 왜 정답·오답인지 근거와 함께 보여 주는 수업 화면이에요.</p>
+    <div class="tags"><span class="tag">중1 · 비문학 독해 1</span><span class="tag">중2 · 비문학 독해 2</span><span class="tag">중3 · 중학 매3비</span></div>
+    <span class="lockt" style="color:var(--mut);font-weight:500">목차는 바로 열리고, 수업 페이지는 비밀번호로 열려요</span>
+    <span class="go">심화반으로</span>
+   </div>
+  </a>
+ </div>
 </main>
-<footer><div class="wrap">작품 개관은 시험 지문과 해설을 바탕으로 한우리 안산단원지부에서 다시 정리했어요. 시험 문제의 출처는 시·도 교육청 전국연합학력평가와 한국교육과정평가원 모의평가·수능이에요.<br>한우리 안산단원지부 031 413 1919</div></footer>
-<script>
-{
-const $=id=>document.getElementById(id);
-const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GL={'고1':'고1','고2':'고2','고3':'고3 · 수능'};
-const GENRES=['현대시','현대소설','고전시가','고전소설','극·수필','지부 정리 자료'];
-const gOf=g=>/수필|극/.test(g)?'극·수필':g;
-let W=[],G='고1',gs='전체',ready=false;
-try{G=localStorage.getItem('hanuri-grade')||'고1'}catch(e){}
-const chips=(el,list,cur,cnt,on)=>{el.innerHTML=['전체',...list].map(x=>`<button class="chip" aria-pressed="${x===cur}" data-v="${E(x)}">${E(x)} <span>${x==='전체'?cnt.all:cnt[x]||0}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b)on(b.dataset.v)}};
-const exIn=(w,g)=>w.ex.filter(e=>e.gr===g);
-const xb=(w,g)=>w.ex.map(e=>`<span class="x${e.gr===g?'':' o'}">${E(e.lab)} · ${E(e.q)}번</span>`).join('')+(w.j?'<span class="x j">지부 정리 자료</span>':'');
-function setGrade(g){G=g;try{localStorage.setItem('hanuri-grade',g)}catch(e){}
- document.querySelectorAll('.gbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===g));
- const lw=W.filter(w=>exIn(w,g).length), ne=new Set(lw.flatMap(w=>exIn(w,g).map(e=>e.ym))).size;
- $('bars').innerHTML=`<div class="bar"><b>${ne}회</b><span>${E(GL[g])} 시험</span></div><div class="bar"><b>${lw.length}편</b><span>문학 작품</span></div><div class="bar"><b>${W.filter(w=>w.j).length}편</b><span>지부 문학자료</span></div>`;
- const yms=[...new Map(lw.flatMap(w=>exIn(w,g)).map(e=>[e.ym,e.lab])).entries()].sort((a,b)=>a[0].replace('P','').localeCompare(b[0].replace('P','')));
- $('ex').innerHTML='<option value="">모든 시험</option>'+yms.map(([y,l])=>`<option value="${E(y)}">${E(l)}</option>`).join('');
- gs='전체';renderLit();renderRead()}
-function card(w){const ex=exIn(w,G), e0=ex[0];
- return `<article class="card"><h3>「${E(w.t)}」</h3><div class="meta"><span class="pill">${E(w.g)}</span><span>${E(w.a)}</span></div>
- <div class="xs">${xb(w,G)}</div>${w.ov?`<p class="theme"><b>주제</b>${E(w.theme)}</p><p>${E(w.ov)}</p>`:''}
- ${ex.length?`<div class="where">문제: ${ex.map(e=>`<b>${E(e.f)}</b> ${e.s}번째 세트`).join(' · ')}</div>`:''}
- <div class="acts"><a class="more" href="#w/${E(w.id)}">${w.j?'지부 정리 자료까지 자세히 보기':'자세히 보기'}</a><a class="more pdf" href="pdf/${E(w.id)}.pdf" download="${E(w.t)} (${E(w.a)}).pdf">PDF 받기</a></div></article>`}
-function renderLit(){if(!ready)return;
- const q=$('q').value.trim().replace(/\s/g,''), ex=$('ex').value;
- const base=W.filter(w=>exIn(w,G).length);
- const c={all:base.length};base.forEach(w=>{const k=gOf(w.g);c[k]=(c[k]||0)+1});c['지부 정리 자료']=W.filter(w=>w.j).length;
- chips($('gchips'),GENRES,gs,c,v=>{gs=v;renderLit()});
- let L;
- if(q) L=W.filter(w=>(w.t+w.a).replace(/\s/g,'').includes(q));
- else if(gs==='지부 정리 자료') L=W.filter(w=>w.j);
- else{const o=w=>{const e=exIn(w,G)[0];return e.ym.replace('P','9')+e.q.padStart(5,'0')};L=base.filter(w=>(gs==='전체'||gOf(w.g)===gs)&&(!ex||exIn(w,G).some(e=>e.ym===ex))).sort((a,b)=>o(a).localeCompare(o(b)))}
- $('ex').disabled=!!q||gs==='지부 정리 자료';
- $('lcount').textContent=q?`모든 학년·정리 자료에서 찾은 작품 ${L.length}편`:`${L.length}편`;
- $('lgrid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">찾는 작품이 없어요.</p>'}
-function renderRead(){if(!ready)return;
- const m=new Map();W.forEach(w=>exIn(w,G).forEach(e=>{if(!m.has(e.ym))m.set(e.ym,{lab:e.lab,ws:[]});m.get(e.ym).ws.push([e.q,w])}));
- const L=[...m.entries()].sort((a,b)=>a[0].replace('P','').localeCompare(b[0].replace('P','')));
- $('rcount').textContent=`${GL[G]} 시험 ${L.length}회 · 시험마다 나온 문학 작품`;
- $('rgrid').innerHTML=L.map(([ym,x])=>`<article class="card"><h3>${E(x.lab)}</h3><ul class="exl">${x.ws.sort((a,b)=>parseInt(a[0])-parseInt(b[0])).map(([q,w])=>`<li><b>${E(q)}번</b> <a href="#w/${E(w.id)}">「${E(w.t)}」</a> <span class="note2">${E(w.a)}</span></li>`).join('')}</ul></article>`).join('')}
-async function openWork(id){const w=W.find(x=>x.id===id);const b=$('wbody');
- if(!w){b.innerHTML='<p class="empty">작품을 찾지 못했어요.</p>';return}
- b.innerHTML=`<a class="more pdf" style="float:right" href="pdf/${E(w.id)}.pdf" download="${E(w.t)} (${E(w.a)}).pdf">PDF 받기</a><h2>「${E(w.t)}」</h2><div class="meta"><span class="pill">${E(w.g)}</span><span>${E(w.a)}</span></div>
- ${w.ov?`<p class="theme"><b>주제</b>${E(w.theme)}</p><p>${E(w.ov)}</p>`:''}
- ${w.ex.length?`<div class="lab">모의고사에 나온 곳</div><ul class="exl">${w.ex.map(e=>`<li><b>${E(e.lab)}</b> · ${E(e.q)}번<br><span class="note2">문제지: ${E(e.gr)} ${E(e.f)} ${e.s}번째 세트</span></li>`).join('')}</ul>`:'<p class="note2">2023학년도 이후 모의고사에는 아직 나오지 않은 작품이에요.</p>'}
- <div id="jd"></div>`;
- if(w.j){const d=$('jd');d.className='detail jd';d.textContent='지부 정리 자료를 불러오는 중…';
-  try{const r=await fetch(`jaryo/w/${encodeURIComponent(w.j)}.html`,{cache:'no-cache'});if(!r.ok)throw 0;d.innerHTML=await r.text()}catch(e){d.textContent='정리 자료를 불러오지 못했어요.'}}}
-let last='lit';
-function show(h){
- const old={munhak:'lit',bimunhak:'read',jaryo:'lit',시험지:'read'}; if(h.startsWith('jaryo-'))h='w/'+h.slice(6);
- const m=h.match(/^(고[123])\/(문학|시험지|비문학)$/); if(m&&m[1]!==G)setGrade(m[1]);
- const v=h.startsWith('w/')?'work':(m?(m[2]==='문학'?'lit':'read'):(old[h]||last));
- if(v!=='work')last=v;
- if(h==='jaryo'){gs='지부 정리 자료';renderLit()}
- $('v-lit').hidden=v!=='lit';$('v-read').hidden=v!=='read';$('v-work').hidden=v!=='work';
- $('t-lit').setAttribute('aria-selected',v==='lit');$('t-read').setAttribute('aria-selected',v==='read');
- if(v==='work'){openWork(decodeURIComponent(h.slice(2)));scrollTo(0,0)}}
-$('grades').onclick=e=>{const b=e.target.closest('.gbtn');if(b){setGrade(b.dataset.g);location.hash=`${b.dataset.g}/${last==='read'?'시험지':'문학'}`}};
-$('t-lit').onclick=()=>{location.hash=`${G}/문학`};$('t-read').onclick=()=>{location.hash=`${G}/시험지`};
-$('wback').onclick=()=>{history.length>1?history.back():location.hash=`${G}/문학`};
-$('q').addEventListener('input',renderLit);$('ex').addEventListener('change',renderLit);
-addEventListener('hashchange',()=>show(decodeURIComponent(location.hash.slice(1))));
-$('lgrid').innerHTML='<p class="empty">자료를 불러오는 중…</p>';
-fetch('data/works.json',{cache:'no-cache'}).then(r=>r.json()).then(w=>{W=w;ready=true;setGrade(GL[G]?G:'고1');show(decodeURIComponent(location.hash.slice(1)))})
- .catch(()=>{$('lgrid').innerHTML='<p class="empty">자료를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'});
-}
-</script>
+
+<style>
+.more{margin:26px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.more a{color:var(--ord);font-weight:700;border:1.5px solid var(--or);border-radius:10px;padding:8px 14px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;color:var(--mut);font-size:14px}
+</style>
+<div class="wrap more"><a href="chilpan/">칠판 선생님 (비밀번호)</a></div>
+<footer><div class="wrap">한우리 안산단원지부 031 413 1919</div></footer>
 </body>
 </html>
