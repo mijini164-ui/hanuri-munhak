@@ -1,0 +1,3 @@
+/* 옛한글 글꼴: 옛 자모(첫가끝)만 담은 Noto Serif CJK KR 일부 (SIL Open Font License, font/OFL.txt) */
+@font-face{font-family:"OldHangul";src:url("font/old-Regular.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+1100-11FF,U+A960-A97F,U+D7B0-D7FF,U+318D,U+302E-302F}
+@font-face{font-family:"OldHangul";src:url("font/old-Bold.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+1100-11FF,U+A960-A97F,U+D7B0-D7FF,U+318D,U+302E-302F}

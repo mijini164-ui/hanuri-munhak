@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Gowun Batang",serif;line-height:1.15;margin:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -32,8 +32,8 @@ h1,h2{font-family:"Gowun Batang",serif;line-height:1.15;margin:0}
 </div></header>
 
 <style>
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:-62px}
-@media(max-width:720px){.doors{grid-template-columns:minmax(0,1fr)}}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-62px}
+@media(max-width:900px){.doors{grid-template-columns:minmax(0,1fr)}}
 .door{display:flex;flex-direction:column;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(60,30,0,.12);min-height:100%}
 .door:hover,.door:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .door svg{display:block;width:100%;height:auto;background:var(--orl)}
@@ -78,6 +78,25 @@ h1,h2{font-family:"Gowun Batang",serif;line-height:1.15;margin:0}
     <div class="tags"><span class="tag">중1 · 비문학 독해 1</span><span class="tag">중2 · 비문학 독해 2</span><span class="tag">중3 · 중학 매3비</span></div>
     <span class="lockt" style="color:var(--mut);font-weight:500">목차는 바로 열리고, 수업 페이지는 비밀번호로 열려요</span>
     <span class="go">심화반으로</span>
+   </div>
+  </a>
+  <a class="door" href="gojeon/">
+   <svg viewBox="0 0 400 150" aria-hidden="true">
+    <rect x="0" y="0" width="400" height="150" fill="#f3e3cf"/>
+    <path d="M0 118 C70 92 120 104 180 90 C240 76 300 92 400 70 L400 150 L0 150Z" fill="#d8bf9f"/>
+    <path d="M0 132 C90 116 170 128 250 112 C310 101 360 110 400 104 L400 150 L0 150Z" fill="#c4a27b"/>
+    <circle cx="318" cy="44" r="18" fill="#fff8ec"/>
+    <g transform="translate(70 22)"><rect width="150" height="96" rx="4" fill="#fffaf2" stroke="#b88a5a" stroke-width="2"/>
+     <g stroke="#e7d3ba" stroke-width="1.5"><line x1="25" y1="10" x2="25" y2="86"/><line x1="50" y1="10" x2="50" y2="86"/><line x1="75" y1="10" x2="75" y2="86"/><line x1="100" y1="10" x2="100" y2="86"/><line x1="125" y1="10" x2="125" y2="86"/></g>
+     <g fill="#5b3a1e"><rect x="134" y="16" width="5" height="46" rx="2"/><rect x="109" y="16" width="5" height="60" rx="2"/><rect x="84" y="16" width="5" height="38" rx="2"/><rect x="59" y="16" width="5" height="54" rx="2"/><rect x="34" y="16" width="5" height="30" rx="2"/></g>
+     <rect x="8" y="60" width="16" height="16" rx="2" fill="#c4231d"/></g>
+   </svg>
+   <div class="b">
+    <h2>고전 시가 수업</h2>
+    <p>『국어의 원리 – 고전 시가 독해』로 원리를 익히고, 작품마다 원문 풀이·원리 적용·실전 문제를 풀어요.</p>
+    <div class="tags"><span class="tag">원리 6개</span><span class="tag">작품 82편</span><span class="tag">고대 가요~민요</span></div>
+    <span class="lockt" style="color:var(--mut);font-weight:500">목차는 바로 열리고, 수업 페이지는 모의고사와 같은 비밀번호로 열려요</span>
+    <span class="go">고전 시가로</span>
    </div>
   </a>
  </div>

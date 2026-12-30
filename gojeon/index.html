@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>고전 시가 수업 · 한우리 안산단원지부</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="old.css">
+<link rel="stylesheet" href="../simhwa/site.css">
+<style>
+body{font-family:"Noto Sans KR","OldHangul",system-ui,sans-serif}
+.top{background:#5b3a1e;padding-bottom:30px}
+.top .cnt{display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);border-radius:10px;padding:4px 12px;font-weight:700;font-size:15px}
+h2{font-size:clamp(24px,3vw,30px);border-bottom:2px solid var(--or);padding-bottom:6px;margin:30px 0 12px}
+h2 span{font-family:"Noto Sans KR",sans-serif;font-size:16px;color:var(--mut);font-weight:500;margin-left:6px}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.pr{grid-template-columns:minmax(0,1fr)}}
+.c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--mut);text-decoration:none;min-height:56px}
+.c .n{grid-row:span 2;font-family:"Gowun Batang",serif;font-size:24px;font-weight:700;color:var(--line);min-width:34px;text-align:center}
+.c .t{font-weight:700;color:var(--ink);opacity:.55;font-family:"Noto Sans KR","OldHangul",sans-serif}
+.c .f{grid-column:2;font-size:13px}
+.c .st{grid-row:1/3;grid-column:3;font-size:13px;font-weight:700;border-radius:8px;padding:3px 10px;border:1px dashed var(--line);white-space:nowrap}
+a.c{background:var(--orl);color:var(--ord)}
+a.c .n{color:var(--or)}a.c .t{opacity:1}
+a.c .st{background:var(--or);color:#fff;border:0}
+a.c:hover,a.c:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+.gen{margin-top:16px}
+.gen h3{font-size:19px;margin:0 0 8px;display:flex;gap:8px;align-items:baseline}
+.gen h3 b{background:#5b3a1e;color:#fff;border-radius:6px;padding:0 8px;font-size:15px;font-family:"Noto Sans KR",sans-serif}
+.gen h3 small{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mut);font-weight:400}
+.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.ws .c .n{font-size:17px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:-50px;position:relative;box-shadow:0 10px 26px rgba(60,30,0,.1)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="k"><a href="../">← 처음으로</a> · 한우리 안산단원지부</div>
+  <h1>고전 시가 수업</h1>
+  <p>『국어의 원리 – 고전 시가 독해』로 하는 수업이에요. 1부 원리로 읽는 법을 익히고, 2부 작품에서 원문 풀이와 문제로 연습해요.</p>
+  <span class="cnt" id="cnt"></span>
+</div></header>
+<main class="wrap">
+ <div class="note" style="margin-top:20px">수업 페이지는 선생님용 비밀번호로 열려요(모의고사 자료실과 같은 비밀번호예요). 한 번 들어가면 그 기기에서는 다시 묻지 않아요.</div>
+ <h2>1부 독해 원리 <span>읽는 법 익히기</span></h2>
+ <div class="pr" id="pr"></div>
+ <h2>2부 독해 연습 <span>갈래별 작품 82편</span></h2>
+ <div id="gens"></div>
+</main>
+<footer><div class="wrap">'수업 열기'가 붙은 페이지가 준비된 수업이에요. 한우리 안산단원지부 031 413 1919</div></footer>
+<script src="list.js"></script>
+<script>
+{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=new Set(GJ.ready);
+const card=(id,n,t,f,href)=>{const ok=R.has(id);const inner=`<span class="n">${E(n)}</span><span class="t">${E(t)}</span><span class="f">${E(f)}</span><span class="st">${ok?'수업 열기':'준비 중'}</span>`;return ok?`<a class="c" href="${href}">${inner}</a>`:`<div class="c">${inner}</div>`};
+document.getElementById('pr').innerHTML=GJ.principles.map(([n,t,s,pg])=>card('p'+n,n,'원리 '+n+' · '+t,s+' · '+pg+'쪽','p'+n+'.html')).join('');
+let total=0;
+document.getElementById('gens').innerHTML=GJ.genres.map(([r,g,pg,ws])=>{total+=ws.length;return `<section class="gen"><h3><b>${E(r)}</b>${E(g)}<small>갈래의 이해 ${pg}쪽</small></h3><div class="ws">${ws.map(([n,t,a,p])=>card('w'+(+n),n,t,a+' · '+p+'쪽','w'+(+n)+'.html')).join('')}</div></section>`}).join('');
+document.getElementById('cnt').textContent=`원리 ${GJ.principles.length}개 · 작품 ${total}편 · 준비된 수업 페이지 ${GJ.ready.length}개`;
+}
+</script>
+</body>
+</html>
